@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[codz]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+
+# Test cache
+.pytest_cache/
+
+# Python coverage
+.coverage
+htmlcov/
