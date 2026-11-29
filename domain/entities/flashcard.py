@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from domain.enums import Slot
 
 class Flashcard:
@@ -13,17 +13,20 @@ class Flashcard:
         self.question = question
         self.answer = answer
 
-    # def add(self):
-    #     pass
+    @property
+    def due_date(self) -> date | None:
+        if self.current_slot == Slot.SLOT_6:
+            return None
+        return self.slot_entered_at + timedelta(days=self.current_slot.interval_days)
 
-    # def update(self):
-    #     pass
-
-    # def delete(self):
-    #     pass
-
-    def move_to_next_slot(self, today: date):
+    def is_due(self, today: date) -> bool:
         pass
 
-    def move_to_previous_slot(self, today: date):
+    def edit(self, question: str | None = None, answer: str | None = None) -> None:
+        pass 
+
+    def move_to_next_slot(self, today: date) -> None:
+        pass
+
+    def move_to_previous_slot(self, today: date) -> None:
         pass

@@ -5,11 +5,4 @@ class User:
         self.username = username
         self.password_hash = password_hash
 
-    # def register(self):
-    #     pass
-
-    # def login(self):
-    #     pass
-
-    # def logout(self):
-    #     pass
+     
