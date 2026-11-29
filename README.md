@@ -1,4 +1,4 @@
-# Lightner
+# Leitner
 
 A CLI-based flashcard application built with Python and PostgreSQL, inspired by the Leitner spaced repetition system.
 
