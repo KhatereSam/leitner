@@ -4,7 +4,7 @@ A CLI-based flashcard application built with Python and PostgreSQL, inspired by 
 
 ## About the Project
 
-Lightner helps users learn and memorize information using flashcards organized into six learning slots.
+Leitner helps users learn and memorize information using flashcards organized into six learning slots.
 
 Cards move between slots based on the user's review results and the review schedule.
 
