@@ -3,7 +3,7 @@ from domain.enums.slot import Slot
 from repositories.flashcard_repository import FlashcardRepository
 from session import Session
 
-class FlashcardService(): 
+class FlashcardService: 
 
     def __init__(self, session: Session, repository: FlashcardRepository):
         self.session = session 
