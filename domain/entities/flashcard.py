@@ -1,9 +1,11 @@
-from datetime import datetime
+from datetime import date
+from domain.enums import Slot
+
 class Flashcard:
 
-    def __init__(self,id: int, user_id: int,current_slot: int, created_at: datetime, 
-                slot_entered_at: datetime, question: str, answer: str):
-        self.id = id
+    def __init__(self,user_id: int,current_slot: Slot, created_at: date, 
+                slot_entered_at: date, question: str, answer: str):
+        self.id = None
         self.user_id = user_id
         self.current_slot = current_slot
         self.created_at = created_at
@@ -11,14 +13,17 @@ class Flashcard:
         self.question = question
         self.answer = answer
 
-    def add(self):
+    # def add(self):
+    #     pass
+
+    # def update(self):
+    #     pass
+
+    # def delete(self):
+    #     pass
+
+    def move_to_next_slot(self, today: date):
         pass
 
-    def update(self):
-        pass
-
-    def delete(self):
-        pass
-
-    def move(self):
+    def move_to_previous_slot(self, today: date):
         pass
