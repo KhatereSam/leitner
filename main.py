@@ -27,7 +27,8 @@ def main():
         cli = Cli(user_service, flashcard_service, review_service)
         cli.run()
     finally:
-        connection.close()
+        if connection is not None:
+            connection.close()
 
 if __name__ == "__main__":
     main()

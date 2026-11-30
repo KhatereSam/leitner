@@ -11,6 +11,8 @@ class FlashcardService:
         self.flashcard_repository = flashcard_repository
 
     def add(self, question: str, answer: str) -> Flashcard:
+        if not question.strip() or not answer.strip():
+            raise ValueError("Question and answer cannot be empty")
 
         today = date.today()
 

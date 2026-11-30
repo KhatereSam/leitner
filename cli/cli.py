@@ -1,6 +1,7 @@
 from services.review_service import ReviewService
 from services.flashcard_service import FlashcardService
 from services.user_service import UserService
+from domain.enums.slot import Slot
 
 class Cli:
 
@@ -21,9 +22,9 @@ class Cli:
                 break
 
             if choice == "1":
-                print("Register")
+                self.user_register()
             elif choice == "2":
-                print("Login")
+                self.user_login()
             else:
                 print("Invalid menu option.")
                
@@ -34,13 +35,27 @@ class Cli:
         print("3) Exit")
 
     def user_register(self):
-            print("user_register")
-            # _user_register()
+        username = input("input username:").strip()
+        password = input("input password:")
+
+        try:
+            user = self.user_service.register(username, password)
+            print(f"Registration successful: {user.username}")
+        except ValueError as error:
+            print(error)    
+        
          
     def user_login(self):
-        print("user_login")
-        # _user_login()
-        self.show_user_dashbord()
+        username = input("input username:").strip()
+        password = input("input password:")
+
+        try:
+            user = self.user_service.login(username, password)
+            print(f"welcome {user.username}")
+            self.show_user_dashboard()
+        except ValueError as error:
+            print(error)           
+         
      
     def show_user_dashboard(self):
 
@@ -54,29 +69,87 @@ class Cli:
             choice = input("Choose an option: ").strip()
 
             if choice == "5":
-                print("Logged out.")
-                break
+                try:
+                    self.user_service.logout()
+                    print("Logged out.")
+                    break
+                except ValueError as error:
+                    print(error)
 
             elif choice == "1":
-                print("Show Box")
+                self.show_box()
 
             elif choice == "2":
-                print("Add Card")
+                self.add_card()
 
             elif choice == "3":
-                print("Modify Card")
+                self.modify_card()
 
             elif choice == "4":
-                print("Review Cards")
+                self.review_cards()
 
             else:
                 print("Invalid menu option.")
             
+    def show_box(self):
+        summary = self.flashcard_service.get_box_summary()
+        for slot,count  in summary.items():
+            print(f"* ({slot.slot_number}: cards in it must be reviewed {slot.interval_days} days) | Numer of Cards: {count}")
+
+    def add_card(self):
+        question = input("input question:").strip()
+        answer = input("input answer:").strip()
+        try:
+            self.flashcard_service.add(question, answer)
+            print("Flashcard added successfully!")
+        except ValueError as error:
+            print(error)
         
-    
+    def modify_card(self):
+        question = input("input question:").strip()
+        answer = input("input answer:").strip()
+       
+        try:    
+            card_id = int(input("input card id:").strip())       
+            self.flashcard_service.edit_card(card_id, question, answer)
+        except ValueError as error:
+            print(error)
 
-    
+    def review_cards(self):
+        due_cards = self.review_service.get_due_cards_summary()
+        print("\n--- Due Cards ---")
+        for slot, count in due_cards.items():
+            print(f"Slot {slot.slot_number} | Review every {slot.interval_days} days | Due cards: {count}")
 
-            
+        try:
+            slot_number = int(input("Select a slot: "))
+            slot = Slot(slot_number)
+            flashcard = self.review_service.get_random_card(slot)
+
+        except ValueError as error:
+            print(error)
+            return
+
+         
+        if flashcard is None:
+            print("No cards available in this slot.")
+            return
+        
+        print(f"Question: {flashcard.question}")
+        input("Press Enter to reveal the answer")
+        print(f"Answer: {flashcard.answer}")
+
+        choice = input("Did you learn this card? (yes/no): ").strip().lower()
+
+        if choice == "yes":
+            is_learned = True
+        elif choice == "no":
+            is_learned = False
+        else:
+            print("Invalid choice.")
+            return
+        
+        self.review_service.submit_review(flashcard.id, is_learned) 
+        print("Review submitted successfully!")
 
 
