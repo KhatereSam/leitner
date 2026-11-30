@@ -2,21 +2,87 @@ from repositories.flashcard_repository import FlashcardRepository
 from domain.enums.slot import Slot
 from domain.entities.flashcard import Flashcard
 from session import Session
+from datetime import date 
+from random import choice
 
 class ReviewService: 
 
     def __init__(self, session: Session, flashcard_repository: FlashcardRepository):
         self.session = session 
-        self.repository = flashcard_repository
+        self.flashcard_repository = flashcard_repository
 
     def move_overdue_cards_back(self) -> None:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+                      
+        user_id = self.session.current_user.id
+
+        cards = self.flashcard_repository.get_by_user(user_id)
+
+        today = date.today()
+        for card in cards:
+            if card.is_due:
+               overdue_days = (today - card.due_date).days 
+               if overdue_days > 2:                       
+                   if card.current_slot not in (Slot.SLOT_1, Slot.SLOT_6):
+                        card.move_to_previous_slot(today)
+                        if not self.flashcard_repository.update(card):
+                            raise ValueError("Failed to update flashcard")
+
 
     def get_due_cards_summary(self)-> dict[Slot, int]:
-        pass
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+                      
+        user_id = self.session.current_user.id
+
+        cards = self.flashcard_repository.get_by_user(user_id)
+
+        summary = {slot:0 for slot in Slot  if slot != Slot.SLOT_6}
+
+        for card in cards:
+            if card.is_due and card.current_slot != Slot.SLOT_6:
+                summary[card.current_slot] += 1
+                
+        return summary
+        
 
     def get_random_card(self, slot: Slot) -> Flashcard | None:
-        pass
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+                        
+        user_id = self.session.current_user.id
+
+        if slot == Slot.SLOT_6:
+            raise ValueError("Slot 6 cannot be reviewed")
+
+        cards = self.flashcard_repository.get_by_slot(user_id, slot)
+
+        if not cards:
+            return None
+        
+        return choice(cards)    
+         
 
     def submit_review(self, card_id: int, is_learned: bool) -> None:
-        pass
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+        
+        user_id = self.session.current_user.id
+
+        card = self.flashcard_repository.get_by_card(user_id, card_id)
+
+        if card is None:
+            raise ValueError("Flashcard not found")
+
+        if card.current_slot == Slot.SLOT_6:
+            raise ValueError("Slot 6 cards cannot be reviewed")
+
+       
+        if is_learned:
+            today = date.today()
+            card.move_to_next_slot(today)
+            if not self.flashcard_repository.update(card):
+                raise ValueError("Failed to update flashcard")
+        
