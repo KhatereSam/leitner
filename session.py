@@ -5,11 +5,11 @@ class Session:
         self.current_user = None
 
     def start(self, user: User) -> None:
-        pass
+        self.current_user = user
 
     def end(self) -> None:
-        pass
+        self.current_user = None
 
     @property
-    def is_authenticated(self) -> bool:
-        pass
+    def is_authenticated(self) -> bool:        
+        return self.current_user is not None
