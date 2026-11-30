@@ -1,3 +1,4 @@
+from datetime import date
 from domain.entities.flashcard import Flashcard
 from domain.enums.slot import Slot
 from repositories.flashcard_repository import FlashcardRepository
@@ -7,22 +8,82 @@ class FlashcardService:
 
     def __init__(self, session: Session, flashcard_repository: FlashcardRepository):
         self.session = session 
-        self.repository = flashcard_repository
+        self.flashcard_repository = flashcard_repository
 
     def add(self, question: str, answer: str) -> Flashcard:
-        pass
+
+        today = date.today()
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+              
+        user_id = self.session.current_user.id
+
+        flashcard = Flashcard(user_id, Slot.SLOT_1, today, today, question, answer)
+        return self.flashcard_repository.add(flashcard)
 
     def edit_card(self, card_id: int, question: str | None = None, answer: str | None = None) -> Flashcard:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+
+        user_id = self.session.current_user.id
+
+        flashcard = self.flashcard_repository.get_by_card(card_id, user_id)
+
+        if flashcard is None:
+           raise ValueError("Flashcard not found")
+
+        flashcard.edit(question, answer)
+
+        if not self.flashcard_repository.update(flashcard):
+            raise ValueError("Failed to update flashcard")
+
+        return flashcard
+        
     
     def delete(self, card_id: int) -> bool:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+        
+        user_id = self.session.current_user.id
+
+        flashcard = self.flashcard_repository.get_by_card(card_id, user_id)
+
+        if flashcard is None:
+            raise ValueError("Flashcard not found")
+
+        if not self.flashcard_repository.delete(user_id, card_id):
+            raise ValueError("Failed to delete flashcard")
+
+        return True
 
     def get_by_slot(self, slot: Slot ) -> list[Flashcard]:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+        
+        user_id = self.session.current_user.id
+
+        return self.flashcard_repository.get_by_slot(user_id, slot)
+    
 
     def get_all(self) -> list[Flashcard]:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in") 
+        
+        user_id = self.session.current_user.id
+
+        return self.flashcard_repository.get_by_user(user_id)
+
 
     def get_box_summary(self) -> dict[Slot, int]:
-        pass
+
+        if not self.session.is_authenticated:
+            raise ValueError("User is not logged in")
+
+        user_id = self.session.current_user.id
+
+        return self.flashcard_repository.count_by_slot(user_id)

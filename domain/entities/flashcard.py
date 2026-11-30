@@ -4,7 +4,8 @@ from domain.enums import Slot
 class Flashcard:
 
     def __init__(self,user_id: int,current_slot: Slot, created_at: date, 
-                slot_entered_at: date, question: str, answer: str):
+                slot_entered_at: date, question: str, answer: str):        
+
         self.id = None
         self.user_id = user_id
         self.current_slot = current_slot
