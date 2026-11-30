@@ -5,9 +5,9 @@ from session import Session
 
 class FlashcardService: 
 
-    def __init__(self, session: Session, repository: FlashcardRepository):
+    def __init__(self, session: Session, flashcard_repository: FlashcardRepository):
         self.session = session 
-        self.repository = repository
+        self.repository = flashcard_repository
 
     def add(self, question: str, answer: str) -> Flashcard:
         pass

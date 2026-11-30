@@ -1,7 +1,13 @@
 from domain.entities.flashcard import Flashcard
 from domain.enums.slot import Slot
+from psycopg import Connection
+
 
 class FlashcardRepository:
+
+    def __init__(self, connection: Connection):
+        self.connection = connection
+         
 
     def add(card: Flashcard) -> Flashcard:
         pass
