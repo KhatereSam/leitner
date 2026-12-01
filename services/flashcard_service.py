@@ -36,6 +36,9 @@ class FlashcardService:
         if flashcard is None:
            raise ValueError("Flashcard not found")
 
+        if flashcard.current_slot != Slot.SLOT_1:
+            raise ValueError("Only cards in slot 1 can be edited")
+
         flashcard.edit(question, answer)
 
         if not self.flashcard_repository.update(flashcard):
