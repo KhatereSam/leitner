@@ -52,6 +52,7 @@ class Cli:
         try:
             user = self.user_service.login(username, password)
             print(f"welcome {user.username}")
+            self.review_service.move_overdue_cards_back()
             self.show_user_dashboard()
         except ValueError as error:
             print(error)           

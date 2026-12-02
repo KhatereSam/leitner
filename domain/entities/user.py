@@ -1,8 +1,8 @@
 class User:
 
-    def __init__(self, username: str, password: str):
+    def __init__(self, username: str, password_hash: str):
         self.id = None
         self.username = username
-        self.password = password
+        self.password = password_hash
 
      

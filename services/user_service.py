@@ -14,7 +14,7 @@ class UserService:
             raise ValueError("Username cannot be empty")
 
         if not password.strip() or not password:
-            raise ValueError("Username cannot be empty")
+            raise ValueError("Password cannot be empty")
     
 
     def register(self, username: str, password: str) -> User:
