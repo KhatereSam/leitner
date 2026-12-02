@@ -22,7 +22,7 @@ class ReviewService:
 
         today = date.today()
         for card in cards:
-            if card.is_due:
+            if card.is_due(today):
                overdue_days = (today - card.due_date).days 
                if overdue_days > 2:                       
                    if card.current_slot not in (Slot.SLOT_1, Slot.SLOT_6):
@@ -41,8 +41,10 @@ class ReviewService:
 
         summary = {slot:0 for slot in Slot  if slot != Slot.SLOT_6}
 
+        today = date.today()
+
         for card in cards:
-            if card.is_due and card.current_slot != Slot.SLOT_6:
+            if card.is_due(today) and card.current_slot != Slot.SLOT_6:
                 summary[card.current_slot] += 1
                 
         return summary
