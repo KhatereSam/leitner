@@ -1,5 +1,5 @@
 from datetime import date, timedelta
-from domain.enums import Slot
+from domain.enums.slot import Slot
 
 class Flashcard:
 

@@ -3,7 +3,7 @@ from enum import Enum
 class Slot(Enum):
     def __init__(self, slot_number: int, interval_days: int | None  ):
         self.slot_number = slot_number
-        self.days = interval_days
+        self.interval_days = interval_days
          
     SLOT_1 = (1, 1)
     SLOT_2 = (2, 3)
