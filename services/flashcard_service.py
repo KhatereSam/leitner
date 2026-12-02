@@ -31,7 +31,7 @@ class FlashcardService:
 
         user_id = self.session.current_user.id
 
-        flashcard = self.flashcard_repository.get_by_card(card_id, user_id)
+        flashcard = self.flashcard_repository.get_by_card(user_id, card_id)
 
         if flashcard is None:
            raise ValueError("Flashcard not found")
@@ -54,7 +54,7 @@ class FlashcardService:
         
         user_id = self.session.current_user.id
 
-        flashcard = self.flashcard_repository.get_by_card(card_id, user_id)
+        flashcard = self.flashcard_repository.get_by_card(user_id, card_id)
 
         if flashcard is None:
             raise ValueError("Flashcard not found")
@@ -71,7 +71,7 @@ class FlashcardService:
         
         user_id = self.session.current_user.id
 
-        return self.flashcard_repository.get_by_slot(user_id, slot)
+        return self.flashcard_repository.get_by_slot(user_id, slot.slot_number)
     
 
     def get_all(self) -> list[Flashcard]:
