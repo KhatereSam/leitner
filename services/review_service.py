@@ -57,7 +57,7 @@ class ReviewService:
         if slot == Slot.SLOT_6:
             raise ValueError("Slot 6 cannot be reviewed")
 
-        cards = self.flashcard_repository.get_by_slot(user_id, slot)
+        cards = self.flashcard_repository.get_by_slot(user_id, slot.slot_number)
 
         if not cards:
             return None
