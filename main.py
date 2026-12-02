@@ -11,24 +11,26 @@ from services.review_service import ReviewService
 
 def main():        
     database_initializer = DatabaseInitializer()
-    database_initializer.initialize()   
-    connection = None
+    database_initializer.create_database_if_not_exists() 
+    # connection = None
 
-    try:
-        connection = database_initializer.connect()
-        user_repository = UserRepository(connection)
-        flashcard_repository = FlashcardRepository(connection)    
-        
-        session = Session()
-        user_service = UserService(session, user_repository)
-        flashcard_service = FlashcardService(session, flashcard_repository)
-        review_service = ReviewService(session, flashcard_repository)
-        
-        cli = Cli(user_service, flashcard_service, review_service)
-        cli.run()
-    finally:
-        if connection is not None:
-            connection.close()
+    # try:
+        # connection = database_initializer.connect()
+        # user_repository = UserRepository(connection)
+        # flashcard_repository = FlashcardRepository(connection)   
+    user_repository = UserRepository()
+    flashcard_repository = FlashcardRepository()     
+    
+    session = Session()
+    user_service = UserService(session, user_repository)
+    flashcard_service = FlashcardService(session, flashcard_repository)
+    review_service = ReviewService(session, flashcard_repository)
+    
+    cli = Cli(user_service, flashcard_service, review_service)
+    cli.run()
+    # finally:
+    #     if connection is not None:
+    #         connection.close()
 
 if __name__ == "__main__":
     main()
