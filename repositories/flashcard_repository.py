@@ -2,7 +2,6 @@
 from database.connection import get_connection
 from domain.entities.flashcard import Flashcard
 from domain.enums.slot import Slot
-from psycopg import Connection
 
 
 

@@ -1,17 +1,8 @@
 
 from database.connection import get_connection
 from domain.entities.user import User
-<<<<<<< HEAD
-from psycopg import Connection
-=======
 
-
->>>>>>> oraz
 class UserRepository:
-
-    def __init__(self, connection: Connection):
-        self.connection = connection
-         
 
     def add(self, user: User) -> User:
 
